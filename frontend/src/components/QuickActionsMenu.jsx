@@ -57,14 +57,26 @@ const QuickActionsMenu = ({ isVisible, onClose, onActionSelect }) => {
         right: 0,
         bottom: 0,
         zIndex: 10000,
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
-        backdropFilter: 'blur(10px)',
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        backdropFilter: 'blur(8px)',
       }}
     >
-      {/* Logo central */}
+      {/* Contenedor circular central */}
       <div className="relative">
+        {/* Círculo de fondo semi-transparente para el efecto */}
         <div 
-          className="w-20 h-20 rounded-full shadow-2xl flex items-center justify-center"
+          className="absolute w-64 h-64 rounded-full opacity-20"
+          style={{
+            background: 'radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 70%, transparent 100%)',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+          }}
+        />
+
+        {/* Logo central */}
+        <div 
+          className="w-20 h-20 rounded-full shadow-2xl flex items-center justify-center relative z-10"
           style={{
             background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
           }}
@@ -76,48 +88,74 @@ const QuickActionsMenu = ({ isVisible, onClose, onActionSelect }) => {
           />
         </div>
 
-        {/* Botón cerrar */}
-        <button
-          onClick={onClose}
-          className="absolute -top-2 -right-2 w-8 h-8 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center shadow-lg"
-        >
-          <X size={16} className="text-white" />
-        </button>
-
-        {/* Botón Búsqueda */}
+        {/* Botón Búsqueda - Posición superior izquierda */}
         <button
           onClick={() => handleActionClick('search')}
-          className="absolute w-16 h-16 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
+          className="absolute w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center hover:scale-110 transition-all duration-300 hover:shadow-2xl"
           style={{ 
-            left: '-90px',
-            top: '10px',
+            left: '-70px',
+            top: '-70px',
+            background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+            border: '3px solid rgba(102, 126, 234, 0.2)',
           }}
         >
-          <Search size={28} className="text-gray-700" />
-          <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 px-2 py-1 bg-black/80 text-white text-xs rounded">
-            Buscar
+          <Search size={24} className="text-gray-700" />
+          <div className="absolute -bottom-10 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-lg font-medium">
+            Búsqueda
           </div>
         </button>
 
-        {/* Botón Historias */}
+        {/* Botón Historias - Posición inferior derecha */}
         <button
           onClick={() => handleActionClick('stories')}
-          className="absolute w-16 h-16 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
+          className="absolute w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center hover:scale-110 transition-all duration-300 hover:shadow-2xl"
           style={{ 
-            right: '-90px',
-            top: '10px',
+            right: '-70px',
+            bottom: '-70px',
+            background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+            border: '3px solid rgba(102, 126, 234, 0.2)',
           }}
         >
-          <MessageCircle size={28} className="text-gray-700" />
-          <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 px-2 py-1 bg-black/80 text-white text-xs rounded">
+          <MessageCircle size={24} className="text-gray-700" />
+          <div className="absolute -bottom-10 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-lg font-medium">
             Historias
           </div>
         </button>
+
+        {/* Botón cerrar - Posición superior derecha */}
+        <button
+          onClick={onClose}
+          className="absolute w-10 h-10 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105"
+          style={{
+            right: '-50px',
+            top: '-50px',
+          }}
+        >
+          <X size={18} className="text-white" />
+        </button>
+
+        {/* Líneas conectoras sutiles (opcional, para el efecto visual) */}
+        <div 
+          className="absolute w-0.5 h-16 bg-gradient-to-b from-white/30 to-transparent"
+          style={{
+            left: '-35px',
+            top: '-35px',
+            transform: 'rotate(-45deg)',
+          }}
+        />
+        <div 
+          className="absolute w-0.5 h-16 bg-gradient-to-b from-white/30 to-transparent"
+          style={{
+            right: '-35px',
+            bottom: '-35px',
+            transform: 'rotate(135deg)',
+          }}
+        />
       </div>
 
-      {/* Instrucciones */}
-      <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-black/80 text-white text-sm rounded-lg">
-        Selecciona una acción rápida
+      {/* Instrucciones mejoradas */}
+      <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 px-6 py-3 bg-black/90 text-white text-sm rounded-xl font-medium">
+        ✨ Selecciona una acción rápida
       </div>
     </div>
   );
