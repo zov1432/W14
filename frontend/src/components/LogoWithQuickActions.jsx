@@ -1,13 +1,15 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
 import CustomLogo from './CustomLogo';
 import QuickActionsMenu from './QuickActionsMenu';
-import useLongPress from '../hooks/useLongPress';
 import { useToast } from '../hooks/use-toast';
 
 const LogoWithQuickActions = ({ size = 24, className = "" }) => {
   const [showQuickActions, setShowQuickActions] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
   const { toast } = useToast();
+  const logoRef = useRef(null);
+  const timeoutRef = useRef(null);
+  const startTimeRef = useRef(0);
 
   console.log('🎯 LogoWithQuickActions render - showQuickActions:', showQuickActions, 'isPressed:', isPressed);
 
@@ -49,56 +51,121 @@ const LogoWithQuickActions = ({ size = 24, className = "" }) => {
         // Aquí se puede implementar navegación a página de búsqueda
         console.log('🔍 Navigating to search...');
         break;
-      case 'moments':
+      case 'stories':
         // Aquí se puede implementar navegación a historias
-        console.log('📸 Navigating to moments...');
+        console.log('📸 Navigating to stories...');
         break;
       default:
         console.log('❓ Unknown action:', actionType);
     }
   }, []);
 
-  const longPressProps = useLongPress(
-    handleLongPress,
-    handleShortPress,
-    600 // 600ms para activar long press
-  );
+  // Implementación directa del long press sin hook
+  useEffect(() => {
+    const element = logoRef.current;
+    if (!element) return;
+
+    const handleMouseDown = (e) => {
+      console.log('📱 DIRECT: Mouse down detected');
+      setIsPressed(true);
+      startTimeRef.current = Date.now();
+      
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      
+      timeoutRef.current = setTimeout(() => {
+        console.log('📱 DIRECT: Long press timeout reached!');
+        handleLongPress();
+      }, 600);
+    };
+
+    const handleMouseUp = (e) => {
+      console.log('📱 DIRECT: Mouse up detected');
+      const duration = Date.now() - startTimeRef.current;
+      console.log('📱 DIRECT: Press duration:', duration, 'ms');
+      
+      setIsPressed(false);
+      
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+      
+      if (duration < 600) {
+        handleShortPress();
+      }
+    };
+
+    const handleMouseLeave = (e) => {
+      console.log('📱 DIRECT: Mouse leave detected');
+      setIsPressed(false);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+    };
+
+    const handleTouchStart = (e) => {
+      console.log('📱 DIRECT: Touch start detected');
+      e.preventDefault();
+      setIsPressed(true);
+      startTimeRef.current = Date.now();
+      
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      
+      timeoutRef.current = setTimeout(() => {
+        console.log('📱 DIRECT: Long press timeout reached via touch!');
+        handleLongPress();
+      }, 600);
+    };
+
+    const handleTouchEnd = (e) => {
+      console.log('📱 DIRECT: Touch end detected');
+      const duration = Date.now() - startTimeRef.current;
+      console.log('📱 DIRECT: Touch duration:', duration, 'ms');
+      
+      setIsPressed(false);
+      
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+      
+      if (duration < 600) {
+        handleShortPress();
+      }
+    };
+
+    // Agregar event listeners directamente
+    element.addEventListener('mousedown', handleMouseDown);
+    element.addEventListener('mouseup', handleMouseUp);
+    element.addEventListener('mouseleave', handleMouseLeave);
+    element.addEventListener('touchstart', handleTouchStart, { passive: false });
+    element.addEventListener('touchend', handleTouchEnd);
+
+    return () => {
+      element.removeEventListener('mousedown', handleMouseDown);
+      element.removeEventListener('mouseup', handleMouseUp);
+      element.removeEventListener('mouseleave', handleMouseLeave);
+      element.removeEventListener('touchstart', handleTouchStart);
+      element.removeEventListener('touchend', handleTouchEnd);
+      
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, [handleLongPress, handleShortPress]);
 
   return (
     <>
       <div
-        {...longPressProps}
+        ref={logoRef}
         className={`${className} flex items-center justify-center cursor-pointer select-none transition-all duration-200 ${
           isPressed ? 'scale-95' : 'hover:scale-105'
         }`}
-        onMouseDown={(e) => {
-          console.log('🖱️ MouseDown on logo');
-          setIsPressed(true);
-        }}
-        onMouseUp={(e) => {
-          console.log('🖱️ MouseUp on logo');
-          setIsPressed(false);
-        }}
-        onMouseLeave={(e) => {
-          console.log('🖱️ MouseLeave on logo');
-          setIsPressed(false);
-        }}
-        onTouchStart={(e) => {
-          console.log('👆 TouchStart on logo');
-          setIsPressed(true);
-        }}
-        onTouchEnd={(e) => {
-          console.log('👆 TouchEnd on logo');
-          setIsPressed(false);
-        }}
-        onPointerDown={(e) => {
-          console.log('🎯 PointerDown on logo');
-          setIsPressed(true);
-        }}
-        onPointerUp={(e) => {
-          console.log('🎯 PointerUp on logo');
-          setIsPressed(false);
-        }}
         style={{ 
           width: `${size}px`, 
           height: `${size}px`,
