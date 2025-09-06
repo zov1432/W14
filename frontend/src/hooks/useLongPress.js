@@ -3,21 +3,10 @@ import { useCallback, useRef, useEffect } from 'react';
 const useLongPress = (onLongPress, onShortPress, delay = 500) => {
   const timeout = useRef();
   const preventClick = useRef(false);
-  const isPointerDown = useRef(false);
-  const touchStarted = useRef(false);
   const startTime = useRef(0);
 
   const start = useCallback((event) => {
-    console.log('🔄 Long press start detected:', event.type, 'at', Date.now());
-    
-    // Evitar múltiples inicios simultáneos (touch + mouse en React 19)
-    if (event.type === 'touchstart') {
-      touchStarted.current = true;
-    } else if (event.type === 'mousedown' && touchStarted.current) {
-      // Si ya hubo touchstart, ignorar mousedown para evitar duplicados
-      console.log('🚫 Ignoring mousedown after touchstart');
-      return;
-    }
+    console.log('🔄 HOOK: Long press start detected:', event.type, 'at', Date.now());
     
     // Limpiar timeout previo
     if (timeout.current) {
@@ -25,54 +14,41 @@ const useLongPress = (onLongPress, onShortPress, delay = 500) => {
     }
 
     preventClick.current = false;
-    isPointerDown.current = true;
     startTime.current = Date.now();
 
     timeout.current = setTimeout(() => {
-      console.log('🎯 TIMEOUT REACHED - checking if pointer is still down:', isPointerDown.current);
-      if (isPointerDown.current) {
-        console.log('🎯 Long press threshold reached - calling onLongPress');
-        try {
-          onLongPress(event);
-          preventClick.current = true;
-          console.log('🎯 onLongPress callback executed successfully');
-        } catch (error) {
-          console.error('❌ Error in onLongPress callback:', error);
-        }
-      } else {
-        console.log('❌ Pointer not down anymore, cancelling long press');
+      console.log('🎯 HOOK: Long press timeout reached - calling onLongPress');
+      try {
+        onLongPress(event);
+        preventClick.current = true;
+        console.log('🎯 HOOK: onLongPress callback executed successfully');
+      } catch (error) {
+        console.error('❌ HOOK: Error in onLongPress callback:', error);
       }
     }, delay);
+    
+    console.log('🔄 HOOK: Timeout set for', delay, 'ms');
   }, [onLongPress, delay]);
 
   const clear = useCallback((event) => {
-    console.log('🔄 Long press clear detected:', event.type, 'at', Date.now());
+    console.log('🔄 HOOK: Long press clear detected:', event.type, 'at', Date.now());
     
     const duration = Date.now() - startTime.current;
-    console.log('⏱️ Press duration:', duration, 'ms');
-    
-    isPointerDown.current = false;
-    
-    // Reset touchStarted después de un breve delay para evitar conflictos
-    if (event.type === 'touchend' || event.type === 'touchcancel') {
-      setTimeout(() => {
-        console.log('🔄 Resetting touchStarted flag');
-        touchStarted.current = false;
-      }, 100);
-    }
+    console.log('⏱️ HOOK: Press duration:', duration, 'ms');
     
     if (timeout.current) {
       clearTimeout(timeout.current);
       timeout.current = null;
+      console.log('🔄 HOOK: Timeout cleared');
     }
 
     // Si no fue un long press y hay callback para short press
     if (!preventClick.current && onShortPress && duration < delay && event.type !== 'mouseleave') {
-      console.log('👆 Short press detected - calling onShortPress');
+      console.log('👆 HOOK: Short press detected - calling onShortPress');
       try {
         onShortPress(event);
       } catch (error) {
-        console.error('❌ Error in onShortPress callback:', error);
+        console.error('❌ HOOK: Error in onShortPress callback:', error);
       }
     }
 
@@ -83,10 +59,7 @@ const useLongPress = (onLongPress, onShortPress, delay = 500) => {
   }, [onShortPress, delay]);
 
   const cancel = useCallback((event) => {
-    console.log('❌ Long press cancelled:', event?.type);
-    
-    isPointerDown.current = false;
-    touchStarted.current = false;
+    console.log('❌ HOOK: Long press cancelled:', event?.type);
     
     if (timeout.current) {
       clearTimeout(timeout.current);
@@ -105,55 +78,40 @@ const useLongPress = (onLongPress, onShortPress, delay = 500) => {
   }, []);
 
   return {
-    // Eventos principales con manejo explícito
     onMouseDown: useCallback((event) => {
-      console.log('🖱️ onMouseDown triggered');
-      // Prevenir comportamiento por defecto de manera explícita
-      if (event && typeof event.preventDefault === 'function') {
-        event.preventDefault();
-      }
-      if (event && typeof event.stopPropagation === 'function') {
-        event.stopPropagation();
-      }
+      console.log('🖱️ HOOK: onMouseDown triggered');
       start(event);
     }, [start]),
     
     onMouseUp: useCallback((event) => {
-      console.log('🖱️ onMouseUp triggered');
+      console.log('🖱️ HOOK: onMouseUp triggered');
       clear(event);
     }, [clear]),
     
     onMouseLeave: useCallback((event) => {
-      console.log('🖱️ onMouseLeave triggered');
+      console.log('🖱️ HOOK: onMouseLeave triggered');
       cancel(event);
     }, [cancel]),
     
     onTouchStart: useCallback((event) => {
-      console.log('👆 onTouchStart triggered');
-      // Prevenir comportamiento por defecto de manera explícita
-      if (event && typeof event.preventDefault === 'function') {
-        event.preventDefault();
-      }
-      if (event && typeof event.stopPropagation === 'function') {
-        event.stopPropagation();
-      }
+      console.log('👆 HOOK: onTouchStart triggered');
       start(event);
     }, [start]),
     
     onTouchEnd: useCallback((event) => {
-      console.log('👆 onTouchEnd triggered');
+      console.log('👆 HOOK: onTouchEnd triggered');
       clear(event);
     }, [clear]),
     
     onTouchCancel: useCallback((event) => {
-      console.log('👆 onTouchCancel triggered');
+      console.log('👆 HOOK: onTouchCancel triggered');
       cancel(event);
     }, [cancel]),
     
     onClick: useCallback((event) => {
-      console.log('🖱️ onClick triggered, preventClick:', preventClick.current);
+      console.log('🖱️ HOOK: onClick triggered, preventClick:', preventClick.current);
       if (preventClick.current) {
-        console.log('🚫 Preventing click after long press');
+        console.log('🚫 HOOK: Preventing click after long press');
         if (event && typeof event.preventDefault === 'function') {
           event.preventDefault();
         }
