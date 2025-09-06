@@ -61,7 +61,7 @@ const QuickActionsMenu = ({ isVisible, onClose, onActionSelect }) => {
         backdropFilter: 'blur(8px)',
       }}
     >
-      {/* Contenedor circular central */}
+      {/* Contenedor circular central - Sin logo */}
       <div className="relative">
         {/* Círculo de fondo semi-transparente para el efecto */}
         <div 
@@ -73,20 +73,6 @@ const QuickActionsMenu = ({ isVisible, onClose, onActionSelect }) => {
             transform: 'translate(-50%, -50%)',
           }}
         />
-
-        {/* Logo central */}
-        <div 
-          className="w-20 h-20 rounded-full shadow-2xl flex items-center justify-center relative z-10"
-          style={{
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-          }}
-        >
-          <img
-            src="https://customer-assets.emergentagent.com/job_red-circle-edit/artifacts/7rnoyyyr_file_00000000f1a8620ab186d3fbdb296465.png"
-            alt="Logo"
-            className="w-10 h-10 object-contain rounded"
-          />
-        </div>
 
         {/* Botón Búsqueda - Posición superior izquierda */}
         <button
