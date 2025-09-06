@@ -29,14 +29,18 @@ const useLongPress = (onLongPress, onShortPress, delay = 500) => {
     startTime.current = Date.now();
 
     timeout.current = setTimeout(() => {
+      console.log('🎯 TIMEOUT REACHED - checking if pointer is still down:', isPointerDown.current);
       if (isPointerDown.current) {
         console.log('🎯 Long press threshold reached - calling onLongPress');
         try {
           onLongPress(event);
           preventClick.current = true;
+          console.log('🎯 onLongPress callback executed successfully');
         } catch (error) {
           console.error('❌ Error in onLongPress callback:', error);
         }
+      } else {
+        console.log('❌ Pointer not down anymore, cancelling long press');
       }
     }, delay);
   }, [onLongPress, delay]);
