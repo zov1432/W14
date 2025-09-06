@@ -20,7 +20,7 @@ const TestLongPressPage = () => {
         {/* Logo centrado para testing */}
         <div className="relative">
           <div className="flex items-center justify-center">
-            <LogoWithQuickActions size={48} className="p-4 bg-white rounded-full shadow-lg" />
+            <LogoWithQuickActions size={48} className="p-4 bg-white rounded-full shadow-lg" enableQuickActions={false} />
           </div>
           
           <p className="text-sm text-gray-500 mt-4">
