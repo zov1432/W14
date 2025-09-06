@@ -89,11 +89,14 @@ const QuickActionsMenu = ({ isVisible, onClose, onActionSelect }) => {
           onClick={() => handleActionClick('search')}
           className="absolute w-16 h-16 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
           style={{ 
-            left: '-80px',
-            top: '-20px',
+            left: '-90px',
+            top: '10px',
           }}
         >
-          <Search size={24} className="text-gray-700" />
+          <Search size={28} className="text-gray-700" />
+          <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 px-2 py-1 bg-black/80 text-white text-xs rounded">
+            Buscar
+          </div>
         </button>
 
         {/* Botón Historias */}
@@ -101,11 +104,14 @@ const QuickActionsMenu = ({ isVisible, onClose, onActionSelect }) => {
           onClick={() => handleActionClick('stories')}
           className="absolute w-16 h-16 rounded-full bg-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
           style={{ 
-            right: '-80px',
-            top: '-20px',
+            right: '-90px',
+            top: '10px',
           }}
         >
-          <MessageCircle size={24} className="text-gray-700" />
+          <MessageCircle size={28} className="text-gray-700" />
+          <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 px-2 py-1 bg-black/80 text-white text-xs rounded">
+            Historias
+          </div>
         </button>
       </div>
 
