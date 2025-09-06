@@ -201,11 +201,13 @@ const LogoWithQuickActions = ({ size = 24, className = "", enableQuickActions = 
       </div>
 
       {/* Menú de acciones rápidas */}
-      <QuickActionsMenu 
-        isVisible={showQuickActions}
-        onClose={handleCloseMenu}
-        onActionSelect={handleActionSelect}
-      />
+      {enableQuickActions && (
+        <QuickActionsMenu 
+          isVisible={showQuickActions}
+          onClose={handleCloseMenu}
+          onActionSelect={handleActionSelect}
+        />
+      )}
     </>
   );
 };
