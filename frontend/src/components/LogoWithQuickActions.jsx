@@ -13,8 +13,10 @@ const LogoWithQuickActions = ({ size = 24, className = "" }) => {
 
   const handleLongPress = useCallback(() => {
     console.log('🎯 Long press detected - showing quick actions menu');
+    console.log('🎯 Current showQuickActions state:', showQuickActions);
     setShowQuickActions(true);
     setIsPressed(false);
+    console.log('🎯 setShowQuickActions(true) called');
     
     // Haptic feedback si está disponible
     if (navigator.vibrate) {
@@ -26,7 +28,7 @@ const LogoWithQuickActions = ({ size = 24, className = "" }) => {
       description: "Selecciona una acción",
       duration: 2000,
     });
-  }, [toast]);
+  }, [toast, showQuickActions]);
 
   const handleShortPress = useCallback(() => {
     console.log('👆 Short press detected - no action (regular click)');
