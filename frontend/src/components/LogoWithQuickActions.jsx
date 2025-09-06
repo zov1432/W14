@@ -3,7 +3,7 @@ import CustomLogo from './CustomLogo';
 import QuickActionsMenu from './QuickActionsMenu';
 import { useToast } from '../hooks/use-toast';
 
-const LogoWithQuickActions = ({ size = 24, className = "" }) => {
+const LogoWithQuickActions = ({ size = 24, className = "", enableQuickActions = true }) => {
   const [showQuickActions, setShowQuickActions] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
   const { toast } = useToast();
