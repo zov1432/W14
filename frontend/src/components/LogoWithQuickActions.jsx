@@ -180,7 +180,7 @@ const LogoWithQuickActions = ({ size = 24, className = "", enableQuickActions = 
           WebkitTapHighlightColor: 'transparent',
           touchAction: 'none', // Importante para React 19 y pointer events
         }}
-        title="Mantén presionado para acciones rápidas"
+        title={enableQuickActions ? "Mantén presionado para acciones rápidas" : "Logo"}
       >
         <CustomLogo 
           size={size} 
