@@ -61,52 +61,51 @@ const QuickActionsMenu = ({ isVisible, onClose, onActionSelect }) => {
         backdropFilter: 'blur(8px)',
       }}
     >
-      {/* Contenedor posicionado cerca del logo superior derecho */}
-      <div 
-        className="absolute"
-        style={{
-          top: '80px',    // Justo debajo del logo superior derecho
-          right: '20px',  // Alineado con el logo superior derecho
+      {/* Botón Búsqueda - Primer círculo rojo (superior) */}
+      <button
+        onClick={() => handleActionClick('search')}
+        className="absolute w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center hover:scale-110 transition-all duration-300 hover:shadow-2xl"
+        style={{ 
+          top: '70px',     // Posición del primer círculo rojo
+          right: '16px',   // Alineado con el logo superior derecho
+          background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+          border: '3px solid rgba(102, 126, 234, 0.2)',
         }}
       >
-        {/* Botón Búsqueda */}
-        <button
-          onClick={() => handleActionClick('search')}
-          className="block w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center hover:scale-110 transition-all duration-300 hover:shadow-2xl mb-4"
-          style={{ 
-            background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
-            border: '3px solid rgba(102, 126, 234, 0.2)',
-          }}
-        >
-          <Search size={24} className="text-gray-700" />
-          <div className="absolute -left-20 top-1/2 transform -translate-y-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-lg font-medium whitespace-nowrap">
-            Búsqueda
-          </div>
-        </button>
+        <Search size={24} className="text-gray-700" />
+        <div className="absolute -left-20 top-1/2 transform -translate-y-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-lg font-medium whitespace-nowrap">
+          Búsqueda
+        </div>
+      </button>
 
-        {/* Botón Historias */}
-        <button
-          onClick={() => handleActionClick('stories')}
-          className="block w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center hover:scale-110 transition-all duration-300 hover:shadow-2xl mb-4"
-          style={{ 
-            background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
-            border: '3px solid rgba(102, 126, 234, 0.2)',
-          }}
-        >
-          <MessageCircle size={24} className="text-gray-700" />
-          <div className="absolute -left-16 top-1/2 transform -translate-y-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-lg font-medium whitespace-nowrap">
-            Historias
-          </div>
-        </button>
+      {/* Botón Historias - Segundo círculo rojo (inferior) */}
+      <button
+        onClick={() => handleActionClick('stories')}
+        className="absolute w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center hover:scale-110 transition-all duration-300 hover:shadow-2xl"
+        style={{ 
+          top: '140px',    // Posición del segundo círculo rojo
+          right: '16px',   // Alineado con el logo superior derecho
+          background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+          border: '3px solid rgba(102, 126, 234, 0.2)',
+        }}
+      >
+        <MessageCircle size={24} className="text-gray-700" />
+        <div className="absolute -left-16 top-1/2 transform -translate-y-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-lg font-medium whitespace-nowrap">
+          Historias
+        </div>
+      </button>
 
-        {/* Botón cerrar */}
-        <button
-          onClick={onClose}
-          className="block w-12 h-12 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105 mx-auto"
-        >
-          <X size={18} className="text-white" />
-        </button>
-      </div>
+      {/* Botón cerrar - Posicionado cerca del logo superior derecho */}
+      <button
+        onClick={onClose}
+        className="absolute w-10 h-10 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105"
+        style={{
+          top: '16px',     // Mismo nivel que el logo
+          right: '80px',   // A la izquierda del logo
+        }}
+      >
+        <X size={18} className="text-white" />
+      </button>
 
       {/* Instrucciones en la parte inferior */}
       <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 px-6 py-3 bg-black/90 text-white text-sm rounded-xl font-medium">
