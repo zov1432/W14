@@ -14,6 +14,11 @@ const LogoWithQuickActions = ({ size = 24, className = "", enableQuickActions = 
   console.log('🎯 LogoWithQuickActions render - showQuickActions:', showQuickActions, 'isPressed:', isPressed);
 
   const handleLongPress = useCallback(() => {
+    if (!enableQuickActions) {
+      console.log('🎯 Long press detected but quick actions disabled');
+      return;
+    }
+    
     console.log('🎯 Long press detected - showing quick actions menu');
     console.log('🎯 Current showQuickActions state:', showQuickActions);
     setShowQuickActions(true);
@@ -30,7 +35,7 @@ const LogoWithQuickActions = ({ size = 24, className = "", enableQuickActions = 
       description: "Selecciona una acción",
       duration: 2000,
     });
-  }, [toast, showQuickActions]);
+  }, [toast, showQuickActions, enableQuickActions]);
 
   const handleShortPress = useCallback(() => {
     console.log('👆 Short press detected - no action (regular click)');
