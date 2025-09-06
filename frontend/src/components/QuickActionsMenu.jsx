@@ -49,7 +49,7 @@ const QuickActionsMenu = ({ isVisible, onClose, onActionSelect }) => {
   return (
     <div 
       ref={menuRef}
-      className="fixed inset-0 z-[10000] flex items-center justify-center"
+      className="fixed inset-0 z-[10000]"
       style={{ 
         position: 'fixed',
         top: 0,
@@ -61,85 +61,54 @@ const QuickActionsMenu = ({ isVisible, onClose, onActionSelect }) => {
         backdropFilter: 'blur(8px)',
       }}
     >
-      {/* Contenedor circular central - Sin logo */}
-      <div className="relative">
-        {/* Círculo de fondo semi-transparente para el efecto */}
-        <div 
-          className="absolute w-64 h-64 rounded-full opacity-20"
-          style={{
-            background: 'radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 70%, transparent 100%)',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-          }}
-        />
-
-        {/* Botón Búsqueda - Posición superior izquierda */}
+      {/* Contenedor posicionado cerca del logo superior derecho */}
+      <div 
+        className="absolute"
+        style={{
+          top: '80px',    // Justo debajo del logo superior derecho
+          right: '20px',  // Alineado con el logo superior derecho
+        }}
+      >
+        {/* Botón Búsqueda */}
         <button
           onClick={() => handleActionClick('search')}
-          className="absolute w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center hover:scale-110 transition-all duration-300 hover:shadow-2xl"
+          className="block w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center hover:scale-110 transition-all duration-300 hover:shadow-2xl mb-4"
           style={{ 
-            left: '-70px',
-            top: '-70px',
             background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
             border: '3px solid rgba(102, 126, 234, 0.2)',
           }}
         >
           <Search size={24} className="text-gray-700" />
-          <div className="absolute -bottom-10 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-lg font-medium">
+          <div className="absolute -left-20 top-1/2 transform -translate-y-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-lg font-medium whitespace-nowrap">
             Búsqueda
           </div>
         </button>
 
-        {/* Botón Historias - Posición inferior derecha */}
+        {/* Botón Historias */}
         <button
           onClick={() => handleActionClick('stories')}
-          className="absolute w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center hover:scale-110 transition-all duration-300 hover:shadow-2xl"
+          className="block w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center hover:scale-110 transition-all duration-300 hover:shadow-2xl mb-4"
           style={{ 
-            right: '-70px',
-            bottom: '-70px',
             background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
             border: '3px solid rgba(102, 126, 234, 0.2)',
           }}
         >
           <MessageCircle size={24} className="text-gray-700" />
-          <div className="absolute -bottom-10 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-lg font-medium">
+          <div className="absolute -left-16 top-1/2 transform -translate-y-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-lg font-medium whitespace-nowrap">
             Historias
           </div>
         </button>
 
-        {/* Botón cerrar - Posición superior derecha */}
+        {/* Botón cerrar */}
         <button
           onClick={onClose}
-          className="absolute w-10 h-10 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105"
-          style={{
-            right: '-50px',
-            top: '-50px',
-          }}
+          className="block w-12 h-12 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-105 mx-auto"
         >
           <X size={18} className="text-white" />
         </button>
-
-        {/* Líneas conectoras sutiles (opcional, para el efecto visual) */}
-        <div 
-          className="absolute w-0.5 h-16 bg-gradient-to-b from-white/30 to-transparent"
-          style={{
-            left: '-35px',
-            top: '-35px',
-            transform: 'rotate(-45deg)',
-          }}
-        />
-        <div 
-          className="absolute w-0.5 h-16 bg-gradient-to-b from-white/30 to-transparent"
-          style={{
-            right: '-35px',
-            bottom: '-35px',
-            transform: 'rotate(135deg)',
-          }}
-        />
       </div>
 
-      {/* Instrucciones mejoradas */}
+      {/* Instrucciones en la parte inferior */}
       <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 px-6 py-3 bg-black/90 text-white text-sm rounded-xl font-medium">
         ✨ Selecciona una acción rápida
       </div>
